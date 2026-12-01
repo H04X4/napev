@@ -1,0 +1,35 @@
+# One unit per service: napev@gateway, napev@auth, napev@billing, napev@generation, napev@analytics, napev@notify.
+# Binaries come from the active release (/opt/napev/current), config from /etc/napev/<service>.env.
+[Unit]
+Description=Напев: %i
+After=network-online.target postgresql.service
+Wants=network-online.target
+PartOf=napev.target
+
+[Service]
+Type=simple
+User=napev
+Group=napev
+EnvironmentFile=/etc/napev/%i.env
+ExecStart=/opt/napev/current/bin/%i
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+LimitNOFILE=65536
+MemoryMax=300M
+
+# Hardening: the services only need the network, Postgres and the media directory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ReadWritePaths=/var/lib/napev
+
+[Install]
+WantedBy=napev.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Напев: бэкап баз
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/napev-backup

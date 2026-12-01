@@ -1,0 +1,99 @@
+/*
+  Design tokens. Roles, not raw colors: light values on :root, dark values swap in one place.
+  Surfaces and ink follow Apple's grouped-background system; the brand accent is
+  the Napev raspberry, used for primary actions and the current navigation item only.
+  Chart series use the validated data-viz palette (blue / orange), never the accent.
+*/
+:root {
+  color-scheme: light;
+
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+
+  --page: #f2f2f7;
+  --surface: #ffffff;
+  --surface-2: #f7f7fa;
+  --surface-sunken: #ececf1;
+  --material: rgba(246, 246, 249, 0.72);
+
+  --ink: #1d1d1f;          /* 16.7:1 on surface */
+  --ink-2: #6e6e73;        /* 5.1:1 on surface */
+  --ink-3: #8e8e93;        /* decorative / placeholders only */
+  --separator: rgba(60, 60, 67, 0.16);
+  --separator-strong: rgba(60, 60, 67, 0.28);
+
+  --accent: #d4205c;       /* white text 5.0:1 */
+  --accent-hover: #bd1a51;
+  --accent-soft: rgba(212, 32, 92, 0.1);
+  --accent-ink: #b0174c;   /* accent as text on surface, 6.3:1 */
+  --on-accent: #ffffff;
+
+  --good: #1f8a3a;
+  --good-soft: rgba(31, 138, 58, 0.12);
+  --bad: #d70015;
+  --bad-soft: rgba(215, 0, 21, 0.1);
+  --warn: #a15c00;
+  --warn-soft: rgba(255, 159, 10, 0.16);
+
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --grid: #ececef;
+  --axis: #c7c7cc;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --focus: 0 0 0 3px rgba(212, 32, 92, 0.35);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #232326;
+    --surface-sunken: #2c2c2e;
+    --material: rgba(28, 28, 30, 0.72);
+
+    --ink: #f5f5f7;
+    --ink-2: #98989f;
+    --ink-3: #6c6c70;
+    --separator: rgba(84, 84, 88, 0.55);
+    --separator-strong: rgba(120, 120, 128, 0.6);
+
+    --accent: #e0336b;
+    --accent-hover: #ea4a7d;
+    --accent-soft: rgba(255, 77, 133, 0.16);
+    --accent-ink: #ff6b98;
+
+    --good: #30d158;
+    --good-soft: rgba(48, 209, 88, 0.16);
+    --bad: #ff453a;
+    --bad-soft: rgba(255, 69, 58, 0.16);
+    --warn: #ffb340;
+    --warn-soft: rgba(255, 159, 10, 0.18);
+
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --grid: #2c2c2e;
+    --axis: #48484a;
+
+    --shadow-card: 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --shadow-float: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --focus: 0 0 0 3px rgba(255, 77, 133, 0.45);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --separator: rgba(60, 60, 67, 0.45);
+    --ink-2: #4a4a4f;
+    --material: var(--surface);
+  }
+}

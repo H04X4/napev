@@ -1,0 +1,502 @@
+/*
+  Responsive layer, loaded last so it overrides the base styles.
+  ≤1100px  tablet: narrower sidebar, single-column hero
+  ≤860px   phone: header + bottom tab bar, stacked rows, tables as cards, bottom sheets
+  ≤480px   small phone: tighter type and spacing
+*/
+
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: 220px 1fr;
+  }
+  .main {
+    padding: 24px 24px 56px;
+  }
+}
+
+@media (max-width: 860px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .shell {
+    display: block;
+    min-height: 100%;
+  }
+
+  /* ---- header ---- */
+  .mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px 16px;
+    background: var(--material);
+    backdrop-filter: saturate(1.6) blur(24px);
+    -webkit-backdrop-filter: saturate(1.6) blur(24px);
+    border-bottom: 0.5px solid var(--separator);
+  }
+
+  .mobile-header .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mobile-header .brand-name {
+    flex: 1;
+  }
+
+  /* ---- bottom tab bar ---- */
+  .sidebar {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    height: auto;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 6px calc(env(safe-area-inset-bottom, 0px) + 6px);
+    border-right: 0;
+    border-top: 0.5px solid var(--separator);
+  }
+
+  .sidebar .brand,
+  .sidebar-footer,
+  .nav-label {
+    display: none;
+  }
+
+  .nav-link {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 4px 2px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .nav-link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-label-short {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-link[aria-current="page"] {
+    background: transparent;
+  }
+
+  .nav-link:hover {
+    background: transparent;
+  }
+
+  /* ---- page ---- */
+  .main {
+    padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 88px);
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .segmented {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-actions .segmented {
+    width: 100%;
+  }
+
+  .segmented button {
+    flex: 1 0 auto;
+    min-height: 34px;
+    white-space: nowrap;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .card-head {
+    flex-wrap: wrap;
+  }
+
+  /* An icon button stays next to the title; wider actions wrap below it. */
+  .card-head > div:first-child {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .grid,
+  .stack {
+    gap: 12px;
+  }
+
+  .grid-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: 14px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .stat-foot .muted {
+    display: none;
+  }
+
+  .hero-figure {
+    font-size: clamp(36px, 11vw, 56px);
+  }
+
+  /* Rows with controls: text on the first line, actions wrap below. */
+  .row {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .row-main {
+    flex: 1 1 160px;
+  }
+
+  .row-sub {
+    white-space: normal;
+  }
+
+  /* Inputs at 16px keep iOS Safari from zooming in on focus. */
+  .input,
+  select.input,
+  textarea.input {
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn-large {
+    width: 100%;
+  }
+
+  .subcard select.input {
+    max-width: none !important;
+  }
+
+  .subcard .btn-primary {
+    width: 100%;
+  }
+
+  .table-wrap {
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+
+  /* Tables marked .cards turn into one card per row with labelled cells. */
+  table.data.cards thead {
+    display: none;
+  }
+
+  table.data.cards,
+  table.data.cards tbody,
+  table.data.cards tr,
+  table.data.cards td {
+    display: block;
+    width: 100%;
+  }
+
+  table.data.cards tr {
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--separator);
+  }
+
+  table.data.cards tr:last-child {
+    border-bottom: 0;
+  }
+
+  table.data.cards td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+    text-align: right;
+  }
+
+  table.data.cards td::before {
+    content: attr(data-label);
+    color: var(--ink-2);
+    font-size: 13px;
+    text-align: left;
+  }
+
+  table.data.cards td.num {
+    text-align: right;
+  }
+
+  /* Bar lists: label and value on one line, the bar below. */
+  .barlist-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .barlist-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .barlist-value {
+    min-width: 0;
+  }
+
+  .legend {
+    gap: 6px 12px;
+  }
+
+  /* Sheets rise from the bottom like on a phone. */
+  .sheet {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation-name: sheet-up;
+  }
+
+  .sheet-foot {
+    flex-wrap: wrap;
+  }
+
+  .sheet-foot .btn {
+    flex: 1 1 auto;
+  }
+
+  .toast-host {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+    width: calc(100% - 32px);
+  }
+
+  .toast {
+    text-align: center;
+  }
+
+  .lab {
+    gap: 16px;
+  }
+
+  .lab-result,
+  .subcard {
+    padding: 14px;
+  }
+
+  /* Broadcasts */
+  .broadcast-item {
+    flex-wrap: wrap;
+  }
+
+  .broadcast-item > .btn {
+    margin-left: auto;
+  }
+
+  .phone {
+    padding: 20px 10px 40px;
+    min-height: 0;
+  }
+
+  .phone-time {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  /* Check page */
+  .check-grid {
+    gap: 12px;
+  }
+
+  .status-hero {
+    gap: 12px;
+  }
+
+  .status-title {
+    font-size: 20px;
+  }
+
+  .status-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .step {
+    gap: 12px;
+  }
+
+  .step-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .inline-form {
+    flex-direction: column;
+  }
+
+  .inline-form > .btn {
+    width: 100%;
+  }
+
+  .status-message {
+    margin-left: 0;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+
+  .purchase-row .purchase-side {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .purchase-row .row-sub {
+    white-space: normal;
+  }
+
+  .login {
+    align-items: start;
+    padding: calc(env(safe-area-inset-top, 0px) + 48px) 16px 24px;
+  }
+
+  .login-card {
+    padding: 28px 20px 22px;
+    border-radius: 24px;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 24px;
+  }
+
+  .card-title {
+    font-size: 16px;
+  }
+
+  .stat-value {
+    font-size: 21px;
+  }
+
+  .grid-kpi {
+    gap: 10px;
+  }
+
+  .swatch {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .stepper button {
+    width: 44px;
+    height: 40px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Time moves under the message so the text keeps the full width. */
+  .journal-item {
+    grid-template-columns: 28px minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .journal-time {
+    grid-column: 2;
+    line-height: 1.3;
+  }
+
+  .copy-btn-label {
+    display: none;
+  }
+
+  .copy-btn {
+    width: 44px;
+    padding: 0;
+  }
+
+  .step:not(:last-child)::before {
+    display: none;
+  }
+
+  .step {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .step-mark {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .howto {
+    padding-left: 18px;
+  }
+}
+
+/* Touch screens keep hover colours stuck after a tap; restore the resting look. */
+@media (hover: none) {
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-sunken);
+  }
+}

@@ -1,0 +1,12 @@
+# Скопируйте в android/local.properties и заполните. Файл не коммитится.
+sdk.dir=/Users/you/Library/Android/sdk
+
+# Адрес gateway. Для эмулятора с локальным бэкендом: http://10.0.2.2:8080
+napev.apiBaseUrl=https://example.com
+
+# VK ID (id.vk.com → приложение → ID приложения)
+napev.vkClientId=
+napev.vkClientSecret=
+
+# Яндекс ID (oauth.yandex.ru)
+napev.yandexClientId=

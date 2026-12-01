@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A vinyl record tied with a golden bow: a song as a gift. Content stays inside the safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#38000000" android:pathData="M28.5,59.6 a25.5,25.5 0 1,0 51.0,0 a25.5,25.5 0 1,0 -51.0,0 Z" />
+    <path android:fillColor="#FF141418" android:pathData="M28.5,58 a25.5,25.5 0 1,0 51.0,0 a25.5,25.5 0 1,0 -51.0,0 Z" />
+    <path android:strokeColor="#FF2B2B34" android:strokeWidth="0.9" android:pathData="M32.5,58 a21.5,21.5 0 1,0 43.0,0 a21.5,21.5 0 1,0 -43.0,0 Z" />
+    <path android:strokeColor="#FF2B2B34" android:strokeWidth="0.9" android:pathData="M36,58 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 Z" />
+    <path android:strokeColor="#FF2B2B34" android:strokeWidth="0.9" android:pathData="M39.5,58 a14.5,14.5 0 1,0 29.0,0 a14.5,14.5 0 1,0 -29.0,0 Z" />
+    <path android:strokeColor="#47FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M34.8,50.5 A21,21 0 0,1 44.5,39.8" />
+    <path android:pathData="M44.5,58 a9.5,9.5 0 1,0 19.0,0 a9.5,9.5 0 1,0 -19.0,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="44.5" android:startY="48.5" android:endX="63.5" android:endY="67.5">
+                <item android:offset="0" android:color="#FFFFE7A3" />
+                <item android:offset="1" android:color="#FFFFB547" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FF141418" android:pathData="M52.1,58 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z" />
+    <path android:pathData="M54,34.5 C47.5,26 38.5,26.5 39.8,33.6 C40.9,39.6 48.6,38.2 54,34.5 Z M54,34.5 C60.5,26 69.5,26.5 68.2,33.6 C67.1,39.6 59.4,38.2 54,34.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="26" android:endX="54" android:endY="39">
+                <item android:offset="0" android:color="#FFFFF1C7" />
+                <item android:offset="1" android:color="#FFFFC24D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFFFB547" android:pathData="M52.3,35.6 L47.6,44.6 L51,44 L52.6,47.2 L55.2,36.2 Z M55.7,35.6 L60.4,44.6 L57,44 L55.4,47.2 L52.8,36.2 Z" />
+    <path android:fillColor="#FFFFD27A" android:pathData="M50.7,34.8 a3.3,3.3 0 1,0 6.6,0 a3.3,3.3 0 1,0 -6.6,0 Z" />
+</vector>

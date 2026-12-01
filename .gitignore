@@ -1,0 +1,34 @@
+# Secrets and local artefacts
+.env
+backend/bin/
+backend/data/
+.DS_Store
+android/local.properties
+android/keystore.properties
+android/keystore/
+android/.gradle/
+android/app/build/
+admin-web/node_modules/
+admin-web/dist/
+
+# Build outputs and release artefacts (published separately)
+apk/*.apk
+apk/*.aab
+android/build/
+android/local.properties.bak
+admin-web/.env.local
+*.log
+
+# Signing keys never go to git
+*.jks
+*.keystore
+*.pem
+*.p12
+keystore.properties
+signing.properties
+
+# Local server helpers and production configs
+server-access.sh
+ssh-keygen.sh
+deploy/*.prod.env
+deploy/*.env
